@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GET Test - CGI with Parameters</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/main.css">
+  <style>
+    .content-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .test-description {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .cgi-form {
+      background: var(--secondary-color);
+      padding: 2rem;
+      border-radius: 12px;
+      margin: 2rem 0;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .form-input {
+      padding: 0.75rem;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      min-width: 150px;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .submit-button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-button:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>CGI GET Parameters Test</h1>
+      <p class="subtitle">Testing CGI script execution with query parameters</p>
+    </header>
+
+    <main class="main-content">
+      <div class="content-card">
+        <h2>CGI Script with GET Parameters</h2>
+        <p class="test-description">
+          This test demonstrates how the server processes GET requests with query parameters 
+          and executes CGI scripts to generate dynamic content.
+        </p>
+        
+        <div class="cgi-form">
+          <form action="/cgi-bin/get_query.py" method="GET">
+            <div class="form-row">
+              <input type="text" name="name" placeholder="Your name" required class="form-input" />
+              <input type="number" name="age" placeholder="Your age" required min="1" max="120" class="form-input" />
+              <button type="submit" class="submit-button">⚙️ Execute CGI Script</button>
+            </div>
+          </form>
+        </div>
+
+        <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid var(--primary-color); padding: 1.5rem; border-radius: 12px; margin-top: 2rem;">
+          <p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">
+            <strong>Expected behavior:</strong> The server will execute the CGI script with the provided parameters and return the generated output.
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="/Get" class="test-card" style="display: inline-block; max-width: 250px;">
+          <div class="card-icon">⬅️</div>
+          <h3>Back to GET Tests</h3>
+          <p>Return to GET test menu</p>
+          <div class="card-arrow">←</div>
+        </a>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>

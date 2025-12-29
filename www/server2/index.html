@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Lamba</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			height: 100vh;
+			background: linear-gradient(135deg, #000000, #1a2f1a);
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			color: #ffffff;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			text-align: center;
+			padding: 2rem;
+		}
+
+		h1 {
+			font-size: 4rem;
+			margin-bottom: 1rem;
+			color: #00ff00;
+			text-shadow: 2px 2px 6px #000;
+			animation: pulse 2s infinite;
+		}
+
+		p {
+			font-size: 1.5rem;
+			color: #e0e0e0;
+			text-shadow: 1px 1px 2px #000;
+			margin-top: 1rem;
+		}
+
+		form {
+			margin-top: 2rem;
+			background: rgba(255, 255, 255, 0.1);
+			padding: 1.5rem;
+			border-radius: 15px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+		}
+
+		input[type="file"] {
+			margin-bottom: 1rem;
+			color: #fff;
+		}
+
+		input[type="submit"] {
+			padding: 0.5rem 1.2rem;
+			background-color: #228b22;
+			border: none;
+			border-radius: 10px;
+			font-weight: bold;
+			cursor: pointer;
+			transition: background-color 0.3s, transform 0.2s;
+			color: #000000;
+			box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+		}
+
+		input[type="submit"]:hover {
+			background-color: #32cd32;
+			transform: scale(1.05);
+		}
+
+		@keyframes pulse {
+			0% {
+				text-shadow: 0 0 5px #00ff00;
+			}
+
+			50% {
+				text-shadow: 0 0 20px #00ff00;
+			}
+
+			100% {
+				text-shadow: 0 0 5px #00ff00;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<h1>Lamba Cloud</h1>
+	<p>Maaaarhbaa BiiiiiiiK</p>
+
+	<form action="/uploads" method="POST" enctype="multipart/form-data">
+		<input type="file" name="file" required>
+		<br>
+		<input type="submit" value="Upload">
+	</form>
+</body>
+
+</html>

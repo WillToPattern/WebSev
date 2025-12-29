@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>POST Test - Invalid Content-Type</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/main.css">
+	<style>
+		.content-card {
+			background: white;
+			border-radius: 16px;
+			padding: 2rem;
+			box-shadow: var(--shadow-lg);
+			max-width: 800px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		.test-description {
+			color: var(--text-secondary);
+			font-size: 1.1rem;
+			margin-bottom: 2rem;
+		}
+
+		.test-button {
+			background: var(--warning-color);
+			color: white;
+			border: none;
+			padding: 1rem 2rem;
+			border-radius: 8px;
+			font-size: 1rem;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			margin: 1rem 0;
+		}
+
+		.test-button:hover {
+			background: #c2410c;
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-lg);
+		}
+
+		.code-sample {
+			background: #f1f5f9;
+			border: 1px solid var(--border-color);
+			border-radius: 8px;
+			padding: 1rem;
+			margin: 1rem 0;
+			font-family: 'Courier New', monospace;
+			font-size: 0.875rem;
+			text-align: left;
+			color: var(--text-primary);
+		}
+	</style>
+
+	<script>
+		function sendInvalidPost() {
+			fetch('/Post', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'text/plain'
+				},
+				body: "This is plain text, not JSON or form data."
+			})
+			.then(response => {
+				alert("Server Status: " + response.status + " " + response.statusText);
+				return response.text();
+			})
+			.then(data => console.log("Server Response: ", data))
+			.catch(err => alert("Request Error: " + err));
+		}
+	</script>
+</head>
+
+<body>
+	<div class="container">
+		<header class="header">
+			<h1>Invalid Content-Type Test</h1>
+			<p class="subtitle">Testing error handling for invalid POST data</p>
+		</header>
+
+		<main class="main-content">
+			<div class="content-card">
+				<h2>Invalid POST Content-Type</h2>
+				<p class="test-description">
+					This test sends a POST request with an unexpected Content-Type header to verify
+					how the server handles malformed or unsupported request formats.
+				</p>
+				
+				<button onclick="sendInvalidPost()" class="test-button">
+					⚠️ Send Invalid POST Request
+				</button>
+
+				<div class="code-sample">
+					<strong>Request Details:</strong><br>
+					Method: POST<br>
+					Content-Type: text/plain<br>
+					Body: "This is plain text, not JSON or form data."
+				</div>
+
+				<div style="background: rgba(217, 119, 6, 0.1); border: 1px solid var(--warning-color); padding: 1.5rem; border-radius: 12px;">
+					<p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">
+						<strong>Expected behavior:</strong> The server should return an appropriate error response (400 Bad Request or 415 Unsupported Media Type) when receiving unexpected content types.
+					</p>
+				</div>
+			</div>
+
+			<div style="text-align: center; margin-top: 2rem;">
+				<a href="post_index.html" class="test-card" style="display: inline-block; max-width: 250px;">
+					<div class="card-icon">⬅️</div>
+					<h3>Back to POST Tests</h3>
+					<p>Return to POST test menu</p>
+					<div class="card-arrow">←</div>
+				</a>
+			</div>
+		</main>
+	</div>
+</body>
+
+</html>

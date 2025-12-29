@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>POST Test - Simple Form</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/main.css">
+	<style>
+		.content-card {
+			background: white;
+			border-radius: 16px;
+			padding: 2rem;
+			box-shadow: var(--shadow-lg);
+			max-width: 800px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		.test-description {
+			color: var(--text-secondary);
+			font-size: 1.1rem;
+			margin-bottom: 2rem;
+		}
+
+		.form-container {
+			background: var(--secondary-color);
+			padding: 2rem;
+			border-radius: 12px;
+			margin: 2rem 0;
+		}
+
+		.form-row {
+			display: flex;
+			gap: 1rem;
+			justify-content: center;
+			align-items: center;
+			flex-wrap: wrap;
+		}
+
+		.form-input {
+			padding: 0.75rem;
+			border: 2px solid var(--border-color);
+			border-radius: 8px;
+			font-size: 1rem;
+			min-width: 200px;
+		}
+
+		.form-input:focus {
+			outline: none;
+			border-color: var(--primary-color);
+		}
+
+		.submit-button {
+			background: var(--primary-color);
+			color: white;
+			border: none;
+			padding: 0.75rem 2rem;
+			border-radius: 8px;
+			font-size: 1rem;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.submit-button:hover {
+			background: #1d4ed8;
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-lg);
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<header class="header">
+			<h1>Simple POST Form Test</h1>
+			<p class="subtitle">Testing basic form submission functionality</p>
+		</header>
+
+		<main class="main-content">
+			<div class="content-card">
+				<h2>Basic Form Submission</h2>
+				<p class="test-description">
+					This test demonstrates basic form submission using the POST method.
+					Enter your name below and submit the form to test the server's POST handling.
+				</p>
+				
+				<div class="form-container">
+					<form action="/cgi-bin/hello_user.py" method="post">
+						<div class="form-row">
+							<input type="text" name="name" placeholder="Enter your name" required maxlength="20" class="form-input">
+							<input type="submit" value="📝 Submit Form" class="submit-button">
+						</div>
+					</form>
+				</div>
+
+				<div style="background: rgba(37, 99, 235, 0.1); border: 1px solid var(--primary-color); padding: 1.5rem; border-radius: 12px;">
+					<p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">
+						<strong>Expected behavior:</strong> The server should process the POST data and execute the CGI script to generate a personalized response.
+					</p>
+				</div>
+			</div>
+
+			<div style="text-align: center; margin-top: 2rem;">
+				<a href="post_index.html" class="test-card" style="display: inline-block; max-width: 250px;">
+					<div class="card-icon">⬅️</div>
+					<h3>Back to POST Tests</h3>
+					<p>Return to POST test menu</p>
+					<div class="card-arrow">←</div>
+				</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

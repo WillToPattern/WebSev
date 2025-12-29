@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>GET Test - Basic Image Load</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/main.css">
+	<style>
+		.content-card {
+			background: white;
+			border-radius: 16px;
+			padding: 2rem;
+			box-shadow: var(--shadow-lg);
+			max-width: 800px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		.test-image {
+			max-width: 100%;
+			height: auto;
+			border-radius: 12px;
+			box-shadow: var(--shadow);
+			margin: 1rem 0;
+		}
+
+		.test-description {
+			color: var(--text-secondary);
+			font-size: 1.1rem;
+			margin-bottom: 2rem;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<header class="header">
+			<h1>Basic Image Load Test</h1>
+			<p class="subtitle">Testing standard image loading functionality</p>
+		</header>
+
+		<main class="main-content">
+			<div class="content-card">
+				<h2>Image Load Demonstration</h2>
+				<p class="test-description">
+					This page demonstrates basic image loading functionality. 
+					The server processes GET requests for image resources and serves them to the client.
+				</p>
+				
+				<img src="/img/L.jpg" alt="Test Image" class="test-image">
+				
+				<div style="background: var(--secondary-color); padding: 2rem; border-radius: 12px;">
+					<p style="color: var(--text-secondary); margin: 0;">
+						🖼️ Image loading test completed successfully!
+					</p>
+				</div>
+			</div>
+
+			<div style="text-align: center; margin-top: 2rem;">
+				<a href="/Get" class="test-card" style="display: inline-block; max-width: 250px;">
+					<div class="card-icon">⬅️</div>
+					<h3>Back to GET Tests</h3>
+					<p>Return to GET test menu</p>
+					<div class="card-arrow">←</div>
+				</a>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

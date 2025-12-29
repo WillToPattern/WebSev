@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GET Test - Redirection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/main.css">
+  <style>
+    .content-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .test-description {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .redirect-link {
+      background: var(--primary-color);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-block;
+      margin: 1rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .redirect-link:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Redirection Test</h1>
+      <p class="subtitle">Testing HTTP redirect responses</p>
+    </header>
+
+    <main class="main-content">
+      <div class="content-card">
+        <h2>HTTP Redirection Test</h2>
+        <p class="test-description">
+          This test demonstrates how the server handles HTTP redirects.
+          Click the button below to trigger a redirect response.
+        </p>
+        
+        <a href="/redirect-me" class="redirect-link">
+          ↩️ Trigger Redirect
+        </a>
+
+        <div style="background: var(--secondary-color); padding: 1.5rem; border-radius: 12px; margin-top: 2rem;">
+          <p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">
+            <strong>Expected behavior:</strong> The server should return a 3xx status code and redirect to a different URL.
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="/Get" class="test-card" style="display: inline-block; max-width: 250px;">
+          <div class="card-icon">⬅️</div>
+          <h3>Back to GET Tests</h3>
+          <p>Return to GET test menu</p>
+          <div class="card-arrow">←</div>
+        </a>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>

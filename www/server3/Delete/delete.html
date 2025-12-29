@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>DELETE Request Test</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/main.css">
+	<style>
+		.delete-form {
+			background: white;
+			border-radius: 16px;
+			padding: 2rem;
+			box-shadow: var(--shadow-lg);
+			max-width: 500px;
+			margin: 0 auto;
+		}
+
+		.form-group {
+			margin-bottom: 1.5rem;
+		}
+
+		.form-label {
+			display: block;
+			font-weight: 500;
+			color: var(--text-primary);
+			margin-bottom: 0.5rem;
+			font-size: 1rem;
+		}
+
+		.form-input {
+			width: 100%;
+			padding: 0.75rem;
+			border: 2px solid var(--border-color);
+			border-radius: 8px;
+			font-size: 1rem;
+			transition: border-color 0.3s ease;
+		}
+
+		.form-input:focus {
+			outline: none;
+			border-color: var(--danger-color);
+		}
+
+		.delete-button {
+			background: var(--danger-color);
+			color: white;
+			border: none;
+			padding: 0.75rem 2rem;
+			border-radius: 8px;
+			font-size: 1rem;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			width: 100%;
+		}
+
+		.delete-button:hover {
+			background: #b91c1c;
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-lg);
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<header class="header">
+			<h1>DELETE Request Test</h1>
+			<p class="subtitle">Test resource deletion functionality</p>
+		</header>
+
+		<main class="main-content">
+			<div class="delete-form">
+				<form id="deleteForm">
+					<div class="form-group">
+						<label class="form-label" for="speech">File to delete:</label>
+						<input type="text" class="form-input" name="speech" id="speech"
+							   placeholder="files in /Delete/test/ only" required>
+						<p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+							Files available to delete: <a href="/Delete/test/" style="color: var(--primary-color);">View test directory</a>
+						</p>
+					</div>
+					<button type="submit" class="delete-button">Delete File</button>
+				</form>
+			</div>
+
+			<div style="text-align: center; margin-top: 2rem;">
+				<a href="/" class="test-card" style="display: inline-block; max-width: 200px;">
+					<div class="card-icon">🏠</div>
+					<h3>Back to Home</h3>
+					<p>Return to main dashboard</p>
+					<div class="card-arrow">←</div>
+				</a>
+			</div>
+		</main>
+	</div>
+
+	<script>
+	document.getElementById('deleteForm').addEventListener('submit', function(event) {
+		event.preventDefault();
+		const speech = document.getElementById('speech').value;
+		fetch('/Delete/test/' + encodeURIComponent(speech), {
+			method: 'DELETE'
+		}).then(response => {
+			if (response.ok) alert('File deleted successfully!');
+			else alert('Error deleting file');
+		});
+	});
+	</script>
+</body>
+</html>

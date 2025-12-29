@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Page Not Found</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/main.css">
+  <style>
+    .error-content {
+      text-align: center;
+      background: white;
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: var(--shadow-lg);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .error-code {
+      font-size: 8rem;
+      font-weight: 600;
+      color: var(--danger-color);
+      margin: 0;
+      line-height: 1;
+    }
+
+    .error-message {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      margin: 1rem 0 2rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Oops!</h1>
+      <p class="subtitle">Something went wrong</p>
+    </header>
+
+    <main class="main-content">
+      <div class="error-content">
+        <div class="error-code">404</div>
+        <p class="error-message">The page you're looking for doesn't exist.</p>
+        
+        <a href="/" class="test-card" style="display: inline-block; max-width: 250px;">
+          <div class="card-icon">🏠</div>
+          <h3>Go Home</h3>
+          <p>Return to the main dashboard</p>
+          <div class="card-arrow">←</div>
+        </a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

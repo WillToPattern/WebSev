@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>POST Test - File Upload</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/main.css">
+	<style>
+		.content-card {
+			background: white;
+			border-radius: 16px;
+			padding: 2rem;
+			box-shadow: var(--shadow-lg);
+			max-width: 800px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		.test-description {
+			color: var(--text-secondary);
+			font-size: 1.1rem;
+			margin-bottom: 2rem;
+		}
+
+		.upload-form {
+			background: var(--secondary-color);
+			padding: 2rem;
+			border-radius: 12px;
+			margin: 2rem 0;
+		}
+
+		.file-input-wrapper {
+			margin-bottom: 1.5rem;
+		}
+
+		.file-label {
+			display: block;
+			font-weight: 500;
+			color: var(--text-primary);
+			margin-bottom: 0.5rem;
+		}
+
+		.file-input {
+			padding: 0.75rem;
+			border: 2px solid var(--border-color);
+			border-radius: 8px;
+			font-size: 1rem;
+			background: white;
+			width: 100%;
+			max-width: 400px;
+		}
+
+		.upload-button {
+			background: var(--primary-color);
+			color: white;
+			border: none;
+			padding: 0.75rem 2rem;
+			border-radius: 8px;
+			font-size: 1rem;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.upload-button:hover {
+			background: #1d4ed8;
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-lg);
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<header class="header">
+			<h1>File Upload Test</h1>
+			<p class="subtitle">Testing file upload with multipart/form-data</p>
+		</header>
+
+		<main class="main-content">
+			<div class="content-card">
+				<h2>Multipart File Upload</h2>
+				<p class="test-description">
+					This test demonstrates file upload functionality using multipart/form-data encoding.
+					Select a file below and upload it to test the server's file handling capabilities.
+				</p>
+				
+				<div class="upload-form">
+					<form action="/post_receiver" method="POST" enctype="multipart/form-data">
+						<div class="file-input-wrapper">
+							<label class="file-label" for="myfile">Select a file to upload:</label>
+							<input type="file" name="myfile" id="myfile" class="file-input" required>
+						</div>
+						<button type="submit" class="upload-button">📎 Upload File</button>
+					</form>
+				</div>
+
+				<div style="background: rgba(37, 99, 235, 0.1); border: 1px solid var(--primary-color); padding: 1.5rem; border-radius: 12px;">
+					<p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">
+						<strong>Expected behavior:</strong> The server should receive the file data, process the multipart encoding, and store or handle the uploaded file appropriately.
+					</p>
+				</div>
+			</div>
+
+			<div style="text-align: center; margin-top: 2rem;">
+				<a href="post_index.html" class="test-card" style="display: inline-block; max-width: 250px;">
+					<div class="card-icon">⬅️</div>
+					<h3>Back to POST Tests</h3>
+					<p>Return to POST test menu</p>
+					<div class="card-arrow">←</div>
+				</a>
+			</div>
+		</main>
+	</div>
+</body>
+
+</html>

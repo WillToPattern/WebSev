@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Cookie Management Test</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/main.css">
+	<style>
+		.content-card {
+			background: white;
+			border-radius: 16px;
+			padding: 2rem;
+			box-shadow: var(--shadow-lg);
+			max-width: 800px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		.test-description {
+			color: var(--text-secondary);
+			font-size: 1.1rem;
+			margin-bottom: 2rem;
+		}
+
+		.cookie-section {
+			background: var(--secondary-color);
+			padding: 2rem;
+			border-radius: 12px;
+			margin: 2rem 0;
+		}
+
+		.cookie-demo {
+			background: rgba(217, 119, 6, 0.1);
+			border: 2px dashed var(--warning-color);
+			padding: 2rem;
+			border-radius: 12px;
+			margin: 1rem 0;
+		}
+
+		.cookie-icon {
+			font-size: 4rem;
+			margin-bottom: 1rem;
+		}
+
+		.session-status-section {
+			background: var(--secondary-color);
+			padding: 2rem;
+			border-radius: 12px;
+			margin: 2rem 0;
+		}
+
+		.session-card {
+			background: white;
+			border: 2px solid var(--border-color);
+			border-radius: 12px;
+			padding: 1.5rem;
+			margin: 1rem 0;
+		}
+
+		.session-card.authenticated {
+			border-color: var(--success-color);
+			background: rgba(5, 150, 105, 0.05);
+		}
+
+		.session-card.anonymous {
+			border-color: var(--text-secondary);
+			background: rgba(100, 116, 139, 0.05);
+		}
+
+		.auth-actions {
+			margin: 2rem 0;
+		}
+
+		.action-button {
+			background: var(--primary-color);
+			color: white;
+			border: none;
+			padding: 0.75rem 2rem;
+			border-radius: 8px;
+			font-size: 1rem;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			margin: 0.5rem;
+			text-decoration: none;
+			display: inline-block;
+		}
+
+		.action-button:hover {
+			background: #1d4ed8;
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-lg);
+			color: white;
+		}
+
+		.action-button.signin {
+			background: var(--success-color);
+		}
+
+		.action-button.signin:hover {
+			background: #047857;
+		}
+
+		.action-button.signout {
+			background: var(--danger-color);
+		}
+
+		.action-button.signout:hover {
+			background: #b91c1c;
+		}
+
+		.session-info {
+			background: rgba(37, 99, 235, 0.1);
+			border: 1px solid var(--primary-color);
+			padding: 1rem;
+			border-radius: 8px;
+			margin: 1rem 0;
+			font-family: 'Courier New', monospace;
+			font-size: 0.875rem;
+		}
+
+		.demo-info {
+			background: rgba(248, 250, 252, 1);
+			border: 1px solid var(--border-color);
+			padding: 1.5rem;
+			border-radius: 12px;
+			margin: 2rem 0;
+		}
+
+		.demo-info h4 {
+			color: var(--text-primary);
+			margin-bottom: 1rem;
+		}
+
+		.demo-info ul {
+			padding-left: 1.5rem;
+		}
+
+		.demo-info li {
+			margin-bottom: 0.5rem;
+		}
+
+		.status-indicator {
+			display: inline-block;
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			margin-right: 0.5rem;
+		}
+
+		.status-indicator.online {
+			background: var(--success-color);
+		}
+
+		.status-indicator.offline {
+			background: var(--text-secondary);
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<header class="header">
+			<h1>Cookie Management Test</h1>
+			<p class="subtitle">Testing session and cookie handling</p>
+		</header>
+
+		<main class="main-content">
+			<div class="content-card">
+				<div class="cookie-icon">🍪</div>
+				<h2>Session Management Demo</h2>
+				<p class="test-description">
+					Experience a complete session management system with sign-in and sign-out functionality.
+					This demonstrates how web applications handle user authentication using cookies and sessions.
+				</p>
+				
+				<div class="session-status-section" id="session-status-section">
+					<!-- Dynamic content will be loaded here -->
+				</div>
+
+				<div class="auth-actions" id="auth-actions">
+					<!-- Dynamic buttons will be loaded here -->
+				</div>
+
+				<div class="demo-info">
+					<h4>How it works:</h4>
+					<ul style="text-align: left; color: var(--text-secondary); margin: 1rem 0;">
+						<li><strong>Sign In:</strong> Creates a session ID and stores it as a browser cookie</li>
+						<li><strong>Session Check:</strong> Server validates the session cookie on each request</li>
+						<li><strong>User Data:</strong> Server maintains user information linked to the session</li>
+						<li><strong>Sign Out:</strong> Removes the session and clears the cookie</li>
+					</ul>
+				</div>
+
+				<div style="background: rgba(37, 99, 235, 0.1); border: 1px solid var(--primary-color); padding: 1.5rem; border-radius: 12px;">
+					<p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">
+						<strong>Technical details:</strong> This system uses HTTP cookies to maintain state between requests, demonstrating how modern web applications handle user sessions and authentication.
+					</p>
+				</div>
+			</div>
+
+			<div style="text-align: center; margin-top: 2rem;">
+				<a href="/" class="test-card" style="display: inline-block; max-width: 250px;">
+					<div class="card-icon">🏠</div>
+					<h3>Back to Home</h3>
+					<p>Return to main dashboard</p>
+					<div class="card-arrow">←</div>
+				</a>
+			</div>
+		</main>
+	</div>
+
+	<script>
+		// Check session status and update UI
+		async function checkSessionStatus() {
+			try {
+				const response = await fetch('/cgi-bin/session_status.py');
+				const data = await response.json();
+				updateUI(data);
+			} catch (error) {
+				console.error('Error checking session:', error);
+				updateUI({ authenticated: false, username: null, session_id: null });
+			}
+		}
+
+		// Update the UI based on session status
+		function updateUI(sessionData) {
+			const statusSection = document.getElementById('session-status-section');
+			const actionsSection = document.getElementById('auth-actions');
+
+			if (sessionData.authenticated) {
+				// User is signed in
+				statusSection.innerHTML = `
+					<div class="session-card authenticated">
+						<h3><span class="status-indicator online"></span>Signed In</h3>
+						<p><strong>Welcome back, ${sessionData.username || 'User'}!</strong></p>
+						<div class="session-info">
+							<strong>Session ID:</strong> ${sessionData.session_id}<br>
+							<strong>Status:</strong> Authenticated<br>
+							<strong>Login Time:</strong> ${sessionData.login_time || 'Recently'}
+						</div>
+					</div>
+				`;
+
+				actionsSection.innerHTML = `
+					<button onclick="signOut()" class="action-button signout">
+						🚪 Logout
+					</button>
+					<button onclick="checkSessionStatus()" class="action-button">
+						🔄 Refresh Status
+					</button>
+				`;
+			} else {
+				// User is not signed in
+				statusSection.innerHTML = `
+					<div class="session-card anonymous">
+						<h3><span class="status-indicator offline"></span>Not Signed In</h3>
+						<p>You are currently browsing as an anonymous user.</p>
+						<div class="session-info">
+							<strong>Session ID:</strong> None<br>
+							<strong>Status:</strong> Anonymous<br>
+							<strong>Cookies:</strong> ${document.cookie || 'None'}
+						</div>
+					</div>
+				`;
+
+				actionsSection.innerHTML = `
+					<button onclick="showSignInForm()" class="action-button signin">
+						🔐 Login
+					</button>
+					<button onclick="checkSessionStatus()" class="action-button">
+						🔄 Check Status
+					</button>
+				`;
+			}
+		}
+
+		// Show sign-in form
+		function showSignInForm() {
+			const actionsSection = document.getElementById('auth-actions');
+			actionsSection.innerHTML = `
+				<div style="background: var(--secondary-color); padding: 1.5rem; border-radius: 12px; max-width: 400px; margin: 0 auto;">
+					<h4>Login to Your Account</h4>
+					<form onsubmit="signIn(event)" style="margin-top: 1rem;">
+						<div style="margin-bottom: 1rem;">
+							<label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Username:</label>
+							<input type="text" id="username" required placeholder="Enter your username"
+								   style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 8px;">
+						</div>
+						<div style="margin-bottom: 1rem;">
+							<label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Password:</label>
+							<input type="password" id="password" required placeholder="Enter your password"
+								   style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 8px;">
+						</div>
+						<div style="display: flex; gap: 1rem; justify-content: center;">
+							<button type="submit" class="action-button signin">🔐 Login</button>
+							<button type="button" onclick="checkSessionStatus()" class="action-button">❌ Cancel</button>
+						</div>
+					</form>
+				</div>
+			`;
+		}
+
+		// Sign in user
+		async function signIn(event) {
+			event.preventDefault();
+			const username = document.getElementById('username').value;
+			const password = document.getElementById('password').value;
+
+			// Simple form submission to login script
+			const form = document.createElement('form');
+			form.method = 'POST';
+			form.action = '/cgi-bin/login.py';
+			
+			const usernameInput = document.createElement('input');
+			usernameInput.type = 'hidden';
+			usernameInput.name = 'username';
+			usernameInput.value = username;
+			
+			const passwordInput = document.createElement('input');
+			passwordInput.type = 'hidden';
+			passwordInput.name = 'password';
+			passwordInput.value = password;
+			
+			form.appendChild(usernameInput);
+			form.appendChild(passwordInput);
+			document.body.appendChild(form);
+			form.submit();
+		}
+
+		// Sign out user
+		function signOut() {
+			// Simple redirect to logout script
+			window.location.href = '/cgi-bin/logout.py';
+		}
+
+		// Initialize the page
+		document.addEventListener('DOMContentLoaded', function() {
+			checkSessionStatus();
+		});
+
+		// Check session when page becomes visible (tab switching)
+		document.addEventListener('visibilitychange', function() {
+			if (!document.hidden) {
+				checkSessionStatus();
+			}
+		});
+
+		// Optional: Uncomment for demo purposes to show real-time updates
+		// setInterval(checkSessionStatus, 30000); // Every 30 seconds instead of 5
+	</script>
+</body>
+</html>
